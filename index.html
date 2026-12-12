@@ -326,7 +326,8 @@
   .notify-form button:disabled { opacity:.6; cursor:wait; }
   .notify-msg { font-size:12.5px; min-height:18px; color:var(--mint); }
   .notify-msg.err { color:#fca5a5; }
-  .notify-done { display:flex; flex-direction:column; align-items:center; gap:10px; padding:16px 20px; border-radius:14px; border:1px solid rgba(52,211,153,.35); background:rgba(52,211,153,.07); width:100%; max-width:500px; }
+  .notify-done { display:flex; flex-direction:column; align-items:center; gap:10px; padding:20px 22px; border-radius:14px; border:1px solid rgba(52,211,153,.35); background:rgba(52,211,153,.07); width:100%; max-width:500px; }
+  .notify-logo { width:68px; height:68px; border-radius:14px; border:1px solid var(--gold-stroke); object-fit:cover; box-shadow:0 8px 26px rgba(235,208,148,.22); }
   .notify-done h3 { font-family:'Cinzel',serif; color:#a7f3d0; font-size:16px; letter-spacing:1px; }
   .notify-addr { font-size:12.5px; color:#d5deea; word-break:break-all; }
   .notify-addr strong { color:var(--gold-bright); }
@@ -466,19 +467,17 @@
   </section>
 
 
-  <!-- E-POSTA BİLDİRİM FORMU (FormSubmit) -->
+  <!-- E-POSTA BİLDİRİM FORMU (Google Forms) -->
   <section id="bildirim" class="notify-card reveal">
     <span class="pill">ÜCRETSİZ BİLDİRİM</span>
     <h2>TEASER YAYINA GİRİNCE HABER AL</h2>
     <p>26 Aralık Cumartesi 20:00'de BÖRÜ ve UMAY ilk mini teaser'ı yayına girdiğinde ve yeni duyurularda ilk sen haberdar ol.</p>
-    <form class="notify-form" id="notify-form" action="https://formsubmit.co/boruveumay@gmail.com" method="POST">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-      <input type="hidden" name="_subject" value="BÖRÜ ve UMAY — Yeni Teaser Bildirim Kaydı" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="email" name="email" id="notify-email" placeholder="E-posta adresiniz" required autocomplete="email" aria-label="E-posta adresiniz" />
+    <form class="notify-form" id="notify-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe_-tPiYW8XnIdDnRqNscDgkvQYU9WSAv1EU3XWXrFSJOlbjg/formResponse" method="POST">
+      <input type="email" name="entry.2040912551" id="notify-email" placeholder="E-posta adresiniz" required autocomplete="email" aria-label="E-posta adresiniz" />
       <button type="submit" id="notify-btn">HABER VER</button>
     </form>
     <div class="notify-done hidden" id="notify-done" aria-live="polite">
+      <img class="notify-logo" src="/assets/logo/teaser-logo.png?v=1" alt="Börü ve Umay" />
       <h3>Börü ve Umay Eposta Haber Bültenine Hoşgeldiniz</h3>
       <p class="notify-addr">Kayıtlı e-posta: <strong id="notify-saved"></strong></p>
       <div class="notify-actions">
@@ -643,26 +642,20 @@
       btn.textContent = 'GÖNDERİLİYOR...';
       msg.className = 'notify-msg';
       msg.textContent = '';
-      fetch('https://formsubmit.co/ajax/boruveumay@gmail.com', {
+      var fd = new FormData();
+      fd.append('entry.2040912551', val);
+      fetch('https://docs.google.com/forms/d/e/1FAIpQLSe_-tPiYW8XnIdDnRqNscDgkvQYU9WSAv1EU3XWXrFSJOlbjg/formResponse', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          email: val,
-          _subject: 'BÖRÜ ve UMAY — Yeni Teaser Bildirim Kaydı',
-          _autoresponse: 'Börü ve Umay Eposta Haber Bültenine Hoşgeldiniz! 26 Aralık Cumartesi 20:00\'de ilk mini teaser yayına girdiğinde ve yeni duyurularda size haber vereceğiz.',
-          _template: 'table'
-        })
+        mode: 'no-cors',
+        body: fd
       })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
-        .then(function (res) {
-          var ok = res.ok && (res.d.success === true || res.d.success === 'true');
-          if (!ok) throw new Error(res.d.message || 'Gönderim başarısız oldu.');
+        .then(function () {
           try { localStorage.setItem(KEY, val); } catch (err) {}
           showDone(val);
         })
-        .catch(function (err) {
+        .catch(function () {
           msg.className = 'notify-msg err';
-          msg.textContent = (err && err.message) ? ('Gönderilemedi: ' + err.message) : 'Gönderim sırasında bir sorun oluştu. Lütfen biraz sonra tekrar deneyin.';
+          msg.textContent = 'Bağlantı hatası oluştu. Lütfen internetinizi kontrol edip tekrar deneyin.';
         })
         .finally(function () {
           btn.disabled = false;
