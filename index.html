@@ -292,38 +292,34 @@
   .maint-card .pill { display:inline-block; margin-bottom:12px; }
   .maint-card h2 { font-family:'Cinzel',serif; color:var(--gold-bright); letter-spacing:2px; font-size:24px; margin-bottom:10px; }
   .maint-card p { color:var(--muted); font-size:13.5px; max-width:520px; margin:0 auto; line-height:1.6; }
-    /* ===== SİNEMATİK KATMAN ===== */
-  .cine-hero { position:relative; width:100%; min-height:calc(100vh - 96px); display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; border-bottom:1px solid var(--gold-stroke); }
-  .cine-hero .ch-bg { position:absolute; inset:-4%; background:url('/assets/gallery/anim_film.jpg?v=5') center/cover no-repeat; filter:saturate(1.05) brightness(.55); animation:kenburns 28s ease-in-out infinite alternate; }
-  .cine-hero::before { content:''; position:absolute; inset:0; z-index:1; background:radial-gradient(ellipse at center, rgba(7,11,18,0) 0%, rgba(7,11,18,.55) 60%, rgba(7,11,18,.96) 100%), linear-gradient(180deg, rgba(7,11,18,.2) 0%, rgba(7,11,18,0) 40%, var(--bg) 100%); }
-  .cine-hero::after { content:''; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.07; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation:grain 1s steps(4) infinite; }
-  .ch-bar { position:absolute; left:0; right:0; height:5vh; background:#000; z-index:3; }
-  .ch-bar.t { top:0 } .ch-bar.b { bottom:0 }
-  .ch-in { position:relative; z-index:4; padding:7vh 22px 11vh; max-width:900px; }
-  .ch-logo { width:min(220px,46vw); border-radius:20px; border:1px solid var(--gold-stroke); box-shadow:0 0 80px rgba(235,208,148,.25), 0 30px 80px rgba(0,0,0,.7); opacity:0; animation:rise 1.4s .2s ease-out forwards; }
-  .ch-kicker { margin-top:26px; font-size:11.5px; letter-spacing:6px; color:var(--gold); opacity:0; animation:rise 1.2s .7s ease-out forwards; }
-  .ch-title { font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:clamp(40px,8vw,96px); letter-spacing:.12em; line-height:1; margin-top:12px; background:linear-gradient(180deg,#fffaf0 0%,var(--gold-bright) 55%,#b8954f 100%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 60px rgba(235,208,148,.18); opacity:0; animation:rise 1.6s 1s ease-out forwards; }
+  /* ===== SİNEMATİK KATMAN ===== */
+  .cine-hero { position:relative; width:100%; min-height:calc(100vh - 96px); display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; border-bottom:1px solid var(--gold-stroke); background:var(--bg); }
+  .cine-hero .ch-bg { position:absolute; inset:-6%; background:url('/assets/gallery/anim_film.jpg?v=5') center/cover no-repeat; filter:saturate(1.05) brightness(.55); animation:kenburns 28s ease-in-out infinite alternate; will-change:transform; backface-visibility:hidden; }
+  .cine-hero::before { content:''; position:absolute; inset:0; z-index:1; background:radial-gradient(ellipse at center, rgba(7,11,18,0.08) 0%, rgba(7,11,18,.58) 62%, rgba(7,11,18,.96) 100%), linear-gradient(180deg, rgba(7,11,18,.45) 0%, rgba(7,11,18,0) 30%, rgba(7,11,18,0) 72%, var(--bg) 100%); pointer-events:none; }
+  .ch-in { position:relative; z-index:4; padding:56px 22px 84px; max-width:900px; }
+  .ch-logo { width:min(210px,44vw); border-radius:20px; border:1px solid var(--gold-stroke); box-shadow:0 0 80px rgba(235,208,148,.22), 0 30px 80px rgba(0,0,0,.7); opacity:0; animation:rise 1s .15s ease-out forwards; }
+  .ch-kicker { margin-top:24px; font-size:11.5px; letter-spacing:6px; color:var(--gold); opacity:0; animation:rise .9s .45s ease-out forwards; }
+  .ch-title { font-family:'Cinzel',Georgia,serif; font-weight:900; font-size:clamp(40px,8vw,92px); letter-spacing:.12em; line-height:1; margin-top:12px; background:linear-gradient(180deg,#fffaf0 0%,var(--gold-bright) 55%,#b8954f 100%); -webkit-background-clip:text; background-clip:text; color:transparent; opacity:0; animation:rise 1.1s .7s ease-out forwards; }
   .ch-title em { font-style:italic; font-weight:600; font-size:.45em; letter-spacing:.2em; vertical-align:middle; }
-  .ch-sub { margin-top:16px; color:#d5deea; font-size:15px; letter-spacing:.5px; opacity:0; animation:rise 1.2s 1.4s ease-out forwards; }
-  .ch-cd { display:flex; justify-content:center; gap:14px; margin-top:30px; opacity:0; animation:rise 1.2s 1.7s ease-out forwards; }
-  .ch-cd div { min-width:84px; padding:14px 10px 10px; border:1px solid var(--gold-stroke); border-radius:12px; background:rgba(8,12,20,.55); backdrop-filter:blur(6px); }
+  .ch-sub { margin-top:16px; color:#d5deea; font-size:15px; letter-spacing:.5px; opacity:0; animation:rise .9s .95s ease-out forwards; }
+  .ch-cd { display:flex; justify-content:center; gap:14px; margin-top:28px; opacity:0; animation:rise .9s 1.15s ease-out forwards; }
+  .ch-cd div { min-width:84px; padding:14px 10px 10px; border:1px solid var(--gold-stroke); border-radius:12px; background:rgba(8,12,20,.76); }
   .ch-cd b { display:block; font-family:'Cinzel',serif; font-size:34px; color:#fffaf0; font-variant-numeric:tabular-nums; }
   .ch-cd small { font-size:10px; letter-spacing:3px; color:var(--muted); }
-  .ch-cta { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:30px; opacity:0; animation:rise 1.2s 2s ease-out forwards; }
-  .ch-cta a { padding:12px 22px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:2px; border:1px solid var(--gold-stroke); color:var(--gold-bright); background:rgba(8,12,20,.5); transition:all .3s; }
-  .ch-cta a.p { background:linear-gradient(180deg,var(--gold-bright),#c9a45c); color:#140f05; border-color:transparent; box-shadow:0 10px 40px rgba(235,208,148,.3); }
-  .ch-cta a:hover { transform:translateY(-2px); box-shadow:0 14px 44px rgba(235,208,148,.35); }
-  .ch-scroll { position:absolute; bottom:8vh; left:50%; z-index:4; transform:translateX(-50%); font-size:10px; letter-spacing:4px; color:var(--muted); animation:bob 2.4s ease-in-out infinite; }
-  .reveal { opacity:0; transform:translateY(30px); transition:opacity 1.1s ease, transform 1.1s ease; }
+  .ch-cta { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:28px; opacity:0; animation:rise .9s 1.35s ease-out forwards; }
+  .ch-cta a { padding:12px 22px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:2px; border:1px solid var(--gold-stroke); color:var(--gold-bright); background:rgba(8,12,20,.76); transition:transform .25s ease, box-shadow .25s ease, background .25s ease; }
+  .ch-cta a.p { background:linear-gradient(180deg,var(--gold-bright),#c9a45c); color:#140f05; border-color:transparent; box-shadow:0 10px 36px rgba(235,208,148,.28); }
+  .ch-cta a:hover { transform:translateY(-2px); box-shadow:0 14px 40px rgba(235,208,148,.34); }
+  .ch-scroll { position:absolute; bottom:24px; left:50%; z-index:4; transform:translateX(-50%); font-size:10px; letter-spacing:4px; color:var(--muted); animation:bob 2.4s ease-in-out infinite; }
+  .reveal { opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s ease; }
   .reveal.on { opacity:1; transform:none; }
-  .uni-card { transition:transform .5s ease, box-shadow .5s ease, border-color .5s; }
+  .uni-card { transition:transform .4s ease, box-shadow .4s ease, border-color .4s ease; }
   .uni-card:hover { transform:translateY(-6px); border-color:var(--gold-stroke); box-shadow:0 30px 70px rgba(0,0,0,.6), 0 0 40px rgba(235,208,148,.12); }
-  .poster-wrap img { transition:transform 1.2s ease; } .uni-card:hover .poster-wrap img { transform:scale(1.05); }
-  @keyframes kenburns { from { transform:scale(1) translate(0,0) } to { transform:scale(1.12) translate(-1.5%,-1%) } }
-  @keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-5%,3%)} 50%{transform:translate(4%,-4%)} 75%{transform:translate(-3%,5%)} }
-  @keyframes rise { from { opacity:0; transform:translateY(24px); filter:blur(6px) } to { opacity:1; transform:none; filter:none } }
-  @keyframes bob { 0%,100%{ transform:translate(-50%,0) } 50%{ transform:translate(-50%,8px) } }
-  @media (max-width:700px){ .ch-cd div{min-width:66px} .ch-cd b{font-size:24px} .ch-bar{height:3vh} }
+  .poster-wrap img { transition:transform 1s ease; } .uni-card:hover .poster-wrap img { transform:scale(1.05); }
+  @keyframes kenburns { from { transform:scale(1.02) } to { transform:scale(1.1) } }
+  @keyframes rise { from { opacity:0; transform:translateY(18px) } to { opacity:1; transform:none } }
+  @keyframes bob { 0%,100%{ transform:translate(-50%,0) } 50%{ transform:translate(-50%,6px) } }
+  @media (max-width:700px){ .ch-cd div{min-width:66px} .ch-cd b{font-size:24px} }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} .ch-logo,.ch-kicker,.ch-title,.ch-sub,.ch-cd,.ch-cta,.reveal{opacity:1!important; transform:none!important} }
 </style>
 </head>
@@ -351,7 +347,7 @@
 
 <!-- SİNEMATİK GİRİŞ -->
 <section class="cine-hero" aria-label="BÖRÜ ve UMAY 3D Film">
-  <div class="ch-bg"></div><div class="ch-bar t"></div><div class="ch-bar b"></div>
+  <div class="ch-bg"></div>
   <div class="ch-in">
     <img class="ch-logo" src="/assets/logo/teaser-logo.png?v=1" alt="BÖRÜ ve UMAY 3D Film" />
     <div class="ch-kicker">ALTAY CESUR SUNAR • 3D SİNEMA FİLMİ</div>
