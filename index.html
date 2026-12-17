@@ -457,7 +457,7 @@
     </a>
     <nav class="nav-links" data-nosnippet>
       <a href="#evren">Börü &amp; Umay Evreni</a>
-      <a href="#bildirim">Haber Al</a>
+      <a href="#bildirim">Bültene Katıl</a>
     </nav>
   </div>
 </header>
@@ -514,14 +514,14 @@
   </section>
 
 
-  <!-- E-POSTA BİLDİRİM FORMU (Google Forms) -->
+  <!-- E-POSTA BÜLTENİ FORMU (Google Forms) -->
   <section id="bildirim" class="notify-card reveal">
-    <span class="pill">ÜCRETSİZ BİLDİRİM</span>
-    <h2>YENİ DUYURULARDAN HABER AL</h2>
-    <p>BÖRÜ ve UMAY projesiyle ilgili yeni gelişmeler ve duyurulardan ilk sen haberdar ol.</p>
+    <span class="pill">E-POSTA BÜLTENİ</span>
+    <h2>BÜLTENE KATIL</h2>
+    <p>BÖRÜ ve UMAY e-posta bültenine katılarak proje hakkındaki resmi duyurulardan ve gelişmelerden haberdar ol.</p>
     <form class="notify-form" id="notify-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe_-tPiYW8XnIdDnRqNscDgkvQYU9WSAv1EU3XWXrFSJOlbjg/formResponse" method="POST">
       <input type="email" name="entry.2040912551" id="notify-email" placeholder="E-posta adresiniz" required autocomplete="email" aria-label="E-posta adresiniz" />
-      <button type="submit" id="notify-btn">HABER VER</button>
+      <button type="submit" id="notify-btn">BÜLTENE KATIL</button>
     </form>
     <div class="notify-done hidden" id="notify-done" aria-live="polite">
       <img class="notify-logo" src="/assets/logo/teaser-logo.png?v=1" alt="Börü ve Umay" />
@@ -705,7 +705,7 @@
         })
         .finally(function () {
           btn.disabled = false;
-          btn.textContent = 'HABER VER';
+          btn.textContent = 'BÜLTENE KATIL';
         });
     });
   })();
