@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>BÖRÜ ve UMAY — Resmi İnternet Sitesi | 3D Bağımsız Animasyon Filmi</title>
-<meta name="description" content="Börü ve Umay Resmi İnternet Sitesi. Altay Cesur tarafından yaratılan kadim Ötüken evreni: BÖRÜ ve UMAY 3D bağımsız animasyon filmi. İlk mini teaser 26 Aralık'ta yayında." />
+<meta name="description" content="Börü ve Umay Resmi İnternet Sitesi. Altay Cesur tarafından yaratılan kadim Ötüken evreni: BÖRÜ ve UMAY 3D bağımsız animasyon filmi." />
 <meta name="keywords" content="Börü ve Umay, Börü, Umay, Altay Cesur, Börü ve Umay film, 3D bağımsız animasyon filmi, Ötüken, Göktürk" />
 <meta name="author" content="Altay Cesur" />
 <meta name="creator" content="Altay Cesur" />
@@ -16,11 +16,11 @@
 <meta property="og:locale" content="tr_TR" />
 <meta property="og:url" content="https://xn--brveumay-n4a5d.com/" />
 <meta property="og:title" content="BÖRÜ ve UMAY — Resmi İnternet Sitesi | Altay Cesur" />
-<meta property="og:description" content="Altay Cesur tarafından yaratılan kadim Ötüken evreni: BÖRÜ ve UMAY 3D bağımsız animasyon filmi. İlk mini teaser 26 Aralık Cumartesi yayında." />
+<meta property="og:description" content="Altay Cesur tarafından yaratılan kadim Ötüken evreni: BÖRÜ ve UMAY 3D bağımsız animasyon filmi." />
 <meta property="og:image" content="https://xn--brveumay-n4a5d.com/assets/logo/teaser-logo.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="BÖRÜ ve UMAY — Resmi İnternet Sitesi" />
-<meta name="twitter:description" content="BÖRÜ ve UMAY 3D bağımsız animasyon filmi — ilk mini teaser 26 Aralık Cumartesi yayında." />
+<meta name="twitter:description" content="BÖRÜ ve UMAY 3D bağımsız animasyon filmi — Resmi İnternet Sitesi." />
 <meta name="twitter:image" content="https://xn--brveumay-n4a5d.com/assets/logo/teaser-logo.png" />
 <link rel="icon" type="image/png" href="/assets/logo/teaser-logo.png?v=1" />
 <link rel="apple-touch-icon" href="/assets/logo/teaser-logo.png?v=1" />
@@ -387,6 +387,55 @@
     .nav-links { display:none; }
   }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} .ch-logo,.ch-kicker,.ch-title,.ch-sub,.ch-cd,.ch-cta,.ch-tools,.reveal{opacity:1!important; transform:none!important} .ch-embers,.scroll-progress{display:none!important} }
+
+  /* DUYURU POPUP */
+  .ann-bar-btn {
+    padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .8px;
+    border: 1px solid var(--gold-stroke); background: rgba(235, 208, 148, 0.14); color: var(--gold-bright);
+    cursor: pointer; font-family: inherit; transition: background .2s, border-color .2s;
+  }
+  .ann-bar-btn:hover { background: rgba(235, 208, 148, 0.26); border-color: var(--gold-bright); }
+  .ann-modal {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(4, 8, 15, 0.84); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .3s ease, visibility .3s ease;
+  }
+  .ann-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
+  .ann-modal-card {
+    position: relative; width: 100%; max-width: 500px;
+    padding: 34px 28px 28px; border-radius: 18px; text-align: center;
+    background: linear-gradient(155deg, rgba(14, 21, 36, 0.97) 0%, rgba(8, 12, 21, 0.99) 100%);
+    border: 1px solid var(--gold-stroke);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 50px rgba(235, 208, 148, 0.12);
+    transform: translateY(14px) scale(0.96);
+    transition: transform .32s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .ann-modal.open .ann-modal-card { transform: translateY(0) scale(1); }
+  .ann-modal-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--stroke); background: rgba(255, 255, 255, 0.05);
+    color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .ann-modal-close:hover { color: var(--gold-bright); border-color: var(--gold-stroke); background: rgba(235, 208, 148, 0.12); }
+  .ann-modal-logo { width: 68px; height: 68px; border-radius: 14px; border: 1px solid var(--gold-stroke); object-fit: cover; box-shadow: 0 10px 28px rgba(235, 208, 148, 0.2); }
+  .ann-modal-card h2 { font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: clamp(19px, 3vw, 23px); letter-spacing: 1.8px; line-height: 1.25; }
+  .ann-modal-card p { color: #d5deea; font-size: 13.5px; line-height: 1.65; max-width: 420px; }
+  .ann-modal-card p.ann-sub { color: var(--muted); font-size: 12.5px; }
+  .ann-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; width: 100%; }
+  .ann-modal-btn {
+    padding: 11px 28px; border-radius: 999px; border: none;
+    background: linear-gradient(180deg, var(--gold-bright), #c9a45c); color: #140f05;
+    font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1.5px;
+    cursor: pointer; box-shadow: 0 10px 28px rgba(235, 208, 148, 0.28);
+    transition: transform .2s, filter .2s, box-shadow .2s;
+  }
+  .ann-modal-btn:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 14px 34px rgba(235, 208, 148, 0.38); }
 </style>
 </head>
 <body>
@@ -395,8 +444,8 @@
 
 <header>
   <div class="ann-bar" data-nosnippet>
-    <span><strong>BÖRÜ ve UMAY (3D Film)</strong> — <span>İlk Mini Teaser 26 Aralık Cumartesi Yayında</span></span>
-    <span class="ann-cd" id="ann-cd" aria-live="polite"><span id="cd-d">--g</span><span id="cd-h">--s</span><span id="cd-m">--d</span></span>
+    <span><strong>DUYURU</strong> — <span>BÖRÜ ve UMAY projesi belirsiz süreliğine ertelenmiştir.</span></span>
+    <button type="button" class="ann-bar-btn" onclick="openAnnModal()">DUYURUYU OKU</button>
   </div>
   <div class="nav-in">
     <a class="brand" href="/">
@@ -421,11 +470,10 @@
     <img class="ch-logo" src="/assets/logo/teaser-logo.png?v=1" alt="BÖRÜ ve UMAY 3D Film" />
     <div class="ch-kicker">ALTAY CESUR SUNAR • 3D BAĞIMSIZ ANİMASYON FİLMİ</div>
     <h1 class="ch-title">BÖRÜ <em>ve</em> UMAY</h1>
-    <p class="ch-sub">İlk Mini Teaser — 26 Aralık Cumartesi, 20:00</p>
-    <div class="ch-cd" id="ch-cd"><div><b id="hc-d">--</b><small>GÜN</small></div><div><b id="hc-h">--</b><small>SAAT</small></div><div><b id="hc-m">--</b><small>DAKİKA</small></div><div><b id="hc-s">--</b><small>SANİYE</small></div></div>
+    <p class="ch-sub">Kadim Ötüken Evreni — 3D Bağımsız Animasyon Filmi</p>
     <div class="ch-cta"><a class="p" href="https://www.youtube.com/@B%C3%B6r%C3%BCveUmay" target="_blank" rel="noopener">▶ YOUTUBE'DA İZLE</a><a href="https://www.instagram.com/boruveumay/" target="_blank" rel="noopener">INSTAGRAM</a><a href="#evren">EVRENİ KEŞFET</a></div>
     <div class="ch-tools">
-      <button type="button" class="ch-tool-btn" onclick="addCalendar()">📅 TAKVİME EKLE</button>
+      <button type="button" class="ch-tool-btn" onclick="openAnnModal()">📢 DUYURU</button>
       <button type="button" class="ch-tool-btn" onclick="shareSite(this)">↗ PAYLAŞ</button>
     </div>
   </div>
@@ -451,7 +499,7 @@
         </div>
         <div class="uni-body">
           <div>
-            <span class="uni-tag">3D BAĞIMSIZ ANİMASYON FİLMİ • İLK TEASER 26 ARALIK</span>
+            <span class="uni-tag">3D BAĞIMSIZ ANİMASYON FİLMİ</span>
             <h3>Börü ve Umay</h3>
             <p>Börü ve Umay'ın Ötüken Vadisi'nden karlı zirvelere uzanan efsanevi yolculuğunu sinematik ölçekte anlatan uzun metraj 3B animasyon filmi.</p>
           </div>
@@ -469,8 +517,8 @@
   <!-- E-POSTA BİLDİRİM FORMU (Google Forms) -->
   <section id="bildirim" class="notify-card reveal">
     <span class="pill">ÜCRETSİZ BİLDİRİM</span>
-    <h2>TEASER YAYINA GİRİNCE HABER AL</h2>
-    <p>26 Aralık Cumartesi 20:00'de BÖRÜ ve UMAY ilk mini teaser'ı yayına girdiğinde ve yeni duyurularda ilk sen haberdar ol.</p>
+    <h2>YENİ DUYURULARDAN HABER AL</h2>
+    <p>BÖRÜ ve UMAY projesiyle ilgili yeni gelişmeler ve duyurulardan ilk sen haberdar ol.</p>
     <form class="notify-form" id="notify-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe_-tPiYW8XnIdDnRqNscDgkvQYU9WSAv1EU3XWXrFSJOlbjg/formResponse" method="POST">
       <input type="email" name="entry.2040912551" id="notify-email" placeholder="E-posta adresiniz" required autocomplete="email" aria-label="E-posta adresiniz" />
       <button type="submit" id="notify-btn">HABER VER</button>
@@ -506,6 +554,20 @@
   <div class="lb-cap"><span id="lb-txt"></span> • <strong>Altay Cesur</strong></div>
 </div>
 
+<div class="ann-modal open" id="ann-modal" role="dialog" aria-modal="true" aria-labelledby="ann-modal-title" onclick="if(event.target===this)closeAnnModal()">
+  <div class="ann-modal-card">
+    <button type="button" class="ann-modal-close" aria-label="Kapat" onclick="closeAnnModal()">&times;</button>
+    <img class="ann-modal-logo" src="/assets/logo/teaser-logo.png?v=1" alt="Börü ve Umay" />
+    <span class="pill">RESMİ DUYURU</span>
+    <h2 id="ann-modal-title">PROJE ERTELEME DUYURUSU</h2>
+    <p>BÖRÜ ve UMAY 3D bağımsız animasyon filmi projesi <strong>belirsiz süreliğine ertelenmiştir</strong>.</p>
+    <p class="ann-sub">İlginiz ve desteğiniz için teşekkür ederiz. Yeni gelişmeler ve duyurular için resmi kanallarımızı takip edebilir veya e-posta bildirim listemize kayıt olabilirsiniz.</p>
+    <div class="ann-modal-actions">
+      <button type="button" class="ann-modal-btn" onclick="closeAnnModal()">ANLADIM</button>
+    </div>
+  </div>
+</div>
+
 <script>
   // Strict Official Site Protection: Disable Context Menu, Drag, Print (Ctrl/Cmd+P), Save Page (Ctrl/Cmd+S), Reload (F5 / Ctrl+R / Cmd+R), View Source & DevTools
   const isField = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA');
@@ -536,43 +598,22 @@
   function closeLB() {
     document.getElementById('lb').classList.remove('open');
   }
-  window.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeLB();
-  });
-
-  function addCalendar() {
-    var ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Boru ve Umay//Teaser//TR',
-      'BEGIN:VEVENT',
-      'UID:boru-ve-umay-teaser-2026@boruveumay.com',
-      'DTSTAMP:20261212T180000Z',
-      'DTSTART:20261226T170000Z',
-      'DTEND:20261226T171500Z',
-      'SUMMARY:BÖRÜ ve UMAY (3D Film) — İlk Mini Teaser Yayında',
-      'DESCRIPTION:Altay Cesur imzalı BÖRÜ ve UMAY 3D Bağımsız Animasyon Filmi ilk mini teaser yayını: https://www.youtube.com/@B%C3%B6r%C3%BCveUmay',
-      'URL:https://xn--brveumay-n4a5d.com/',
-      'BEGIN:VALARM',
-      'TRIGGER:-PT15M',
-      'ACTION:DISPLAY',
-      'DESCRIPTION:BÖRÜ ve UMAY ilk mini teaser 15 dakika sonra yayında!',
-      'END:VALARM',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-    a.download = 'boru-ve-umay-teaser-26-aralik.ics';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  function openAnnModal() {
+    var m = document.getElementById('ann-modal');
+    if (m) m.classList.add('open');
   }
+  function closeAnnModal() {
+    var m = document.getElementById('ann-modal');
+    if (m) m.classList.remove('open');
+  }
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeLB(); closeAnnModal(); }
+  });
 
   function shareSite(btn) {
     var data = {
-      title: 'BÖRÜ ve UMAY (3D Film) — İlk Mini Teaser 26 Aralık',
-      text: 'BÖRÜ ve UMAY 3D Bağımsız Animasyon Filmi ilk mini teaser 26 Aralık Cumartesi 20:00\'de yayında!',
+      title: 'BÖRÜ ve UMAY (3D Film) — Resmi İnternet Sitesi',
+      text: 'Altay Cesur tarafından yaratılan kadim Ötüken evreni: BÖRÜ ve UMAY 3D Bağımsız Animasyon Filmi.',
       url: 'https://xn--brveumay-n4a5d.com/'
     };
     if (navigator.share) {
@@ -671,31 +712,6 @@
 </script>
 <script>
 (function(){
-  var T=Date.parse('2026-12-26T20:00:00+03:00'),el=document.getElementById('ann-cd');
-  function p(n){return n<10?'0'+n:''+n}
-  function tick(){var d=T-Date.now();if(d<=0){el.innerHTML='<span>YAYINDA!</span>';return}
-    var m=Math.floor(d/60000);document.getElementById('cd-d').textContent=Math.floor(m/1440)+'g';
-    document.getElementById('cd-h').textContent=p(Math.floor(m/60)%24)+'s';document.getElementById('cd-m').textContent=p(m%60)+'d';setTimeout(tick,15000)}
-  tick();
-})();
-</script>
-<script>
-(function(){
-  var T=Date.parse('2026-12-26T20:00:00+03:00');function p(n){return n<10?'0'+n:''+n}
-  function t(){var d=Math.max(0,T-Date.now()),s=Math.floor(d/1000);
-    if(d<=0){document.getElementById('ch-cd').innerHTML='<div><b>YAYINDA</b><small>ŞİMDİ İZLE</small></div>';return}
-    hc('d',Math.floor(s/86400));hc('h',p(Math.floor(s/3600)%24));hc('m',p(Math.floor(s/60)%60));hc('s',p(s%60));setTimeout(t,1000)}
-  function hc(k,v){
-    var el=document.getElementById('hc-'+k);
-    if(!el) return;
-    if(el.textContent!==String(v)){
-      el.textContent=v;
-      el.classList.remove('tick');
-      void el.offsetWidth;
-      el.classList.add('tick');
-    }
-  }
-  t();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 
